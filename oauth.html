@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>連結中…｜大富翁答題遊戲</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap doc">
+  <h1>⏳ 連結中…</h1>
+  <p id="msg">正在把 Google 的授權結果交給大富翁答題遊戲，請稍候。</p>
+</main>
+<script>
+/*
+ * Google 授權完成後會先回到這一頁（網址帶有 ?code=...&state=...），
+ * 這一頁再把同樣的參數轉交給大富翁的 Apps Script 網頁應用程式處理。
+ *
+ * ▼ 請把下面的網址換成你大富翁主程式的 /exec 網址（部署 → 管理部署作業 → 網頁應用程式網址）
+ */
+var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyKsdDj9sl7GZpTtECfqXwrv0n0pGkgo7-lhQF1hM6ZPOox2P1e0MxYQY795YWgTzXh/exec';
+
+(function () {
+  var q = location.search || '';
+  if (q.indexOf('state=') < 0 || EXEC_URL.indexOf('請換成') >= 0) {
+    document.getElementById('msg').textContent = q.indexOf('state=') < 0
+      ? '這一頁只在連結 Google 雲端硬碟時使用，請回到大富翁答題遊戲重新操作。'
+      : '管理者還沒有設定這一頁的網址（EXEC_URL），請通知管理者。';
+    return;
+  }
+  location.replace(EXEC_URL + q);
+})();
+</script>
+</body>
+</html>
